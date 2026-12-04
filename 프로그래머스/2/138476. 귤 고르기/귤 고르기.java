@@ -1,24 +1,25 @@
 import java.util.*;
 class Solution {
+    
     public int solution(int k, int[] tangerine) {
-        //많은것부터 채우기
-        HashMap<Integer,Integer> map = new HashMap<>();
-        for(int type : tangerine){
-            map.put(type,map.getOrDefault(type,0)+1);
+        int answer = 0;
+        Map<Integer,Integer> map = new HashMap<>();
+        
+        PriorityQueue<Integer> pq = new PriorityQueue<>((o1,o2)->{
+           return Integer.compare(o2,o1); 
+        });
+        for(int t : tangerine){
+            map.put(t,map.getOrDefault(t,0)+1);
         }
         
-        List<Integer> sorted = new ArrayList<>(map.values());
-        sorted.sort(Collections.reverseOrder());
-        
-        int sum=0;
-        int type=0;
-        for(int num : sorted){
-            sum+=num;
-            type++;
-            if(sum>=k){
-                return type;
-            }
+        for(Map.Entry<Integer,Integer> m: map.entrySet()){
+            pq.add(m.getValue());
         }
-        return type;
+        while(k>0){
+            k-= pq.poll();
+            answer++;
+          
+        }
+        return answer;
     }
 }
